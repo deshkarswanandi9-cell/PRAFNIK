@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Prafnik Pharmaceuticals</title>
+  <meta name="description" content="Learn about Prafnik Pharmaceuticals, our therapy-centric business model, commitment to quality, and vision across India and international markets.">
+  <link rel="icon" type="image/png" href="../assets/images/prafnik-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../src/css/tokens.css">
+  <link rel="stylesheet" href="../src/css/base.css">
+  <link rel="stylesheet" href="../src/css/pharma3d.css">
+  <link rel="stylesheet" href="../src/css/products.css">
+  <link rel="stylesheet" href="../src/css/subpages.css">
+</head>
+<body>
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-mark">
+      <div class="loader-capsule"></div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <div id="header-mount"></div>
+
+  <main>
+    <section class="page-hero molecular-bg-section">
+      <canvas id="hero-molecular-canvas" class="molecular-canvas" aria-hidden="true"></canvas>
+      <div class="container page-hero-inner">
+        <span class="section-eyebrow" style="color: var(--color-sky-blue);">Prafnik Pharmaceuticals</span>
+        <h1 class="page-hero-title">About Us</h1>
+        <p class="page-hero-subtitle">Driven by Innovation. Committed to Healthcare. Inspired by Life.</p>
+        <p class="page-hero-text">
+          Since entering the Indian pharmaceutical market, PRAFNIK PHARMACEUTICALS has steadily established its presence in Gastroenterology and General Medicine, emerging as a growing name in the specialty pharmaceutical segment.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Split Laboratory Visual & Corporate Story -->
+    <section class="content-section is-ice reveal">
+      <div class="container two-col-grid" style="align-items: center;">
+        <div class="prose-stack">
+          <span class="section-eyebrow">Our Story</span>
+          <h2 class="section-title">Our Strength. Our Commitment. Our Vision.</h2>
+          <p>
+            Our journey has been driven by ambition, perseverance, and a commitment to making a meaningful difference in healthcare.
+          </p>
+          <p>
+            Backed by a team of talented professionals, a growing distribution network, and a strong foundation of industry relationships, PRAFNIK PHARMACEUTICALS is focused on expanding its reach across India and beyond.
+          </p>
+          <p>
+            Our therapy-centric business model, deep understanding of chronic and specialty therapeutic segments, and emphasis on identifying promising pharmaceutical products enable us to respond to evolving market needs. Supported by a young, dynamic, and motivated team, we continue to pursue sustainable growth while strengthening our commitment to healthcare excellence.
+          </p>
+        </div>
+
+        <div class="visual-frame">
+          <picture>
+            <source srcset="../assets/images/visuals/about-research-lab.webp" type="image/webp">
+            <img
+              src="../assets/images/visuals/about-research-lab.jpg"
+              alt="Illustrative pharmaceutical research and laboratory environment"
+              loading="lazy"
+              decoding="async"
+              width="1100"
+              height="821"
+            >
+          </picture>
+          <div class="visual-glass-caption">
+            Focused on therapeutic excellence, product quality, and patient well-being.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-section reveal">
+      <div class="container">
+        <div class="info-card" style="max-width: 820px; margin-inline: auto;">
+          <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem;">
+            <span class="quality-icon" style="margin-bottom: 0; width: 48px; height: 48px;" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+            </span>
+            <h2 style="margin: 0; font-size: 1.5rem; color: var(--color-navy-900);">Looking Ahead</h2>
+          </div>
+          <p>
+            At PRAFNIK PHARMACEUTICALS, we believe that progress in healthcare begins with a clear purpose and a commitment to continuous improvement. As we expand our product portfolio and strengthen our market presence, our vision remains focused on becoming a trusted and recognized name in the Indian pharmaceutical industry and international markets.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem;">
+            <a href="../products/index.html" class="btn btn-primary">Explore Our Products</a>
+            <a href="../contact-us/index.html" class="btn btn-outline">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="../src/components/Pharma3D.js" defer></script>
+  <script src="../src/components/Header.js" defer></script>
+  <script src="../src/components/Footer.js" defer></script>
+  <script src="../src/pages/main.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.PrafnikApp.initSharedPage({ basePath: '../', activePage: 'about-us' });
+    });
+  </script>
+</body>
+</html>

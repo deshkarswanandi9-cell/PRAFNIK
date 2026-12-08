@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Prafnik Pharmaceuticals</title>
+  <meta name="description" content="Connect with Prafnik Pharmaceuticals for product portfolio inquiries and business opportunities.">
+  <link rel="icon" type="image/png" href="../assets/images/prafnik-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../src/css/tokens.css">
+  <link rel="stylesheet" href="../src/css/base.css">
+  <link rel="stylesheet" href="../src/css/pharma3d.css">
+  <link rel="stylesheet" href="../src/css/subpages.css">
+</head>
+<body>
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-mark">
+      <div class="loader-capsule"></div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <div id="header-mount"></div>
+
+  <main>
+    <section class="page-hero molecular-bg-section">
+      <canvas id="hero-molecular-canvas" class="molecular-canvas" aria-hidden="true"></canvas>
+      <div class="container page-hero-inner">
+        <span class="section-eyebrow" style="color: var(--color-sky-blue);">Prafnik Pharmaceuticals</span>
+        <h1 class="page-hero-title">Contact Us</h1>
+        <p class="page-hero-subtitle">Let&rsquo;s Build a Healthier Tomorrow.</p>
+        <p class="page-hero-text">
+          Connect with Prafnik Pharmaceuticals to explore our products and discuss business opportunities.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-gradient-section reveal">
+      <div class="container two-col-grid">
+        <div class="contact-card-white">
+          <h2 class="section-title" style="font-size: 1.55rem;">Send Us a Message</h2>
+          <form id="contact-inquiry-form" class="contact-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="first-name">First Name *</label>
+                <input type="text" id="first-name" name="firstName" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="lastName" class="form-control">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email *</label>
+              <input type="email" id="contact-email" name="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Comment or Message *</label>
+              <textarea id="contact-message" name="message" rows="5" class="form-control" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="justify-self: start;">Submit Inquiry</button>
+            <div id="contact-form-feedback" class="form-feedback" hidden role="status"></div>
+          </form>
+        </div>
+
+        <div class="contact-card-white">
+          <span class="section-eyebrow">Corporate Presence</span>
+          <h2 class="section-title" style="font-size: 1.55rem;">Prafnik Pharmaceuticals</h2>
+          <p style="color: var(--color-text-secondary); margin-bottom: 1.25rem;">
+            PRAFNIK PHARMACEUTICALS is a Mumbai-based specialty pharmaceutical company dedicated to delivering quality-driven healthcare solutions across India and beyond.
+          </p>
+
+          <div class="contact-icon-row">
+            <span class="contact-teal-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <strong style="color: var(--color-navy-900); display: block;">Location</strong>
+              <span style="color: var(--color-text-secondary);">Mumbai, Maharashtra, India</span>
+            </div>
+          </div>
+
+          <div class="contact-icon-row">
+            <span class="contact-teal-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </span>
+            <div>
+              <strong style="color: var(--color-navy-900); display: block;">Official Website</strong>
+              <a href="https://prafnikpharma.com/" target="_blank" rel="noopener noreferrer" style="color: var(--color-ocean-600); font-weight: 600;">prafnikpharma.com</a>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.25rem;">
+            <a href="../products/index.html" class="btn btn-outline">Explore Our Products</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="../src/components/Pharma3D.js" defer></script>
+  <script src="../src/components/Header.js" defer></script>
+  <script src="../src/components/Footer.js" defer></script>
+  <script src="../src/pages/main.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.PrafnikApp.initSharedPage({ basePath: '../', activePage: 'contact-us' });
+
+      var params = new URLSearchParams(window.location.search);
+      var product = params.get('product');
+      var messageInput = document.getElementById('contact-message');
+      if (product && messageInput && !messageInput.value) {
+        messageInput.value = 'I would like to request more information about ' + product + '.';
+      }
+
+      var form = document.getElementById('contact-inquiry-form');
+      var feedback = document.getElementById('contact-form-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var firstName = document.getElementById('first-name').value.trim();
+          feedback.textContent = 'Thank you' + (firstName ? ', ' + firstName : '') + '. Your inquiry has been recorded for Prafnik Pharmaceuticals.';
+          feedback.hidden = false;
+          form.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

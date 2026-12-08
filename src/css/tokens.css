@@ -1,0 +1,87 @@
+/* Prafnik Pharmaceuticals Balanced Medium-Blue & Turquoise Design System
+ * Palette:
+ * - Light Blue:      #D6EDF7
+ * - Sky Blue:        #A9DCEB
+ * - Turquoise:       #65C5D5
+ * - Ocean Blue:      #278EBA
+ * - Medium Navy:     #17658F
+ * - White:           #FFFFFF
+ * - Soft Background: #F2F8FC
+ * - Text:            #253B50
+ * - Orange Accent:   #F28B24
+ */
+:root {
+  /* Core Brand Palette */
+  --color-sky-blue: #d6edf7;
+  --color-light-turquoise: #d6edf7;
+  --color-aqua-blue: #a9dceb;
+  --color-cloud-white: #f2f8fc;
+  --color-pastel-cyan: #65c5d5;
+  --color-soft-orange: #f28b24;
+
+  --color-navy-900: #17658f;
+  --color-navy-800: #1d76a3;
+  --color-ocean-600: #278eba;
+  --color-turquoise-500: #65c5d5;
+  --color-teal-600: #278eba;
+  --color-teal-700: #17658f;
+  --color-teal-500: #65c5d5;
+  --color-cyan-300: #a9dceb;
+
+  /* Surfaces & Borders */
+  --color-white: #ffffff;
+  --color-ice-blue: #d6edf7;
+  --color-blue-50: #f2f8fc;
+  --color-blue-100: #d6edf7;
+  --color-teal-50: #d6edf7;
+  --color-bg: #f2f8fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #d6edf7;
+  --color-border: #d6edf7;
+  --color-border-strong: #a9dceb;
+
+  /* Typography Colors */
+  --color-text-primary: #17658f;
+  --color-text-secondary: #253b50;
+  --color-text-muted: #4b647a;
+
+  /* Badges */
+  --color-rx-bg: #17658f;
+  --color-rx-text: #ffffff;
+  --color-badge-teal-bg: #d6edf7;
+  --color-badge-teal-text: #17658f;
+
+  /* Typography */
+  --font-sans: 'Inter', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Roboto Slab', 'Inter', sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1240px;
+  --container-pad: clamp(1rem, 3vw, 2rem);
+  --section-pad-y: clamp(3.25rem, 6vw, 5rem);
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Shadows & Glassmorphism */
+  --shadow-xs: 0 2px 6px rgba(23, 101, 143, 0.06);
+  --shadow-sm: 0 6px 18px rgba(23, 101, 143, 0.08);
+  --shadow-md: 0 12px 30px rgba(23, 101, 143, 0.12);
+  --shadow-lg: 0 20px 46px rgba(23, 101, 143, 0.16);
+  --shadow-glow: 0 16px 36px rgba(39, 142, 186, 0.2), 0 0 0 1px rgba(101, 197, 213, 0.65);
+
+  --glass-bg-light: rgba(255, 255, 255, 0.86);
+  --glass-bg-dark: rgba(23, 101, 143, 0.52);
+  --glass-border-light: rgba(169, 220, 235, 0.85);
+  --glass-border-dark: rgba(169, 220, 235, 0.45);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-base: 260ms var(--ease-out);
+  --transition-slow: 420ms var(--ease-out);
+}

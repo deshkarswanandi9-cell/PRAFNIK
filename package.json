@@ -1,0 +1,10 @@
+{
+  "name": "prafnik-pharmaceuticals-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prafnik Pharmaceuticals website with redesigned Products portfolio page",
+  "scripts": {
+    "start": "npx --yes serve . -l 4173",
+    "dev": "python -m http.server 4173"
+  }
+}

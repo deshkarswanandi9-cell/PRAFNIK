@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prafnik Pharmaceuticals — Driven by Innovation. Committed to Healthcare.</title>
+  <meta name="description" content="Prafnik Pharmaceuticals is a Mumbai-based specialty pharmaceutical company dedicated to delivering quality-driven healthcare solutions.">
+  <link rel="icon" type="image/png" href="assets/images/prafnik-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="src/css/tokens.css">
+  <link rel="stylesheet" href="src/css/base.css">
+  <link rel="stylesheet" href="src/css/pharma3d.css">
+  <link rel="stylesheet" href="src/css/products.css">
+  <link rel="stylesheet" href="src/css/subpages.css">
+</head>
+<body>
+  <div id="page-loader" class="page-loader" aria-hidden="true">
+    <div class="loader-mark">
+      <div class="loader-capsule"></div>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <div id="header-mount"></div>
+
+  <main>
+    <!-- 3D Pharmaceutical Hero with Bespoke 3D Illustration -->
+    <section class="products-hero molecular-bg-section" aria-labelledby="home-hero-title">
+      <canvas id="hero-molecular-canvas" class="molecular-canvas" aria-hidden="true"></canvas>
+      <div class="hero-bg-pattern" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div>
+          <span class="section-eyebrow" style="color: var(--color-sky-blue);">Prafnik Pharmaceuticals</span>
+          <h1 id="home-hero-title" class="hero-title">Driven by Innovation. Committed to Healthcare.</h1>
+          <p class="hero-subtitle">Advancing Healthcare. Enhancing Lives. Inspired by Life.</p>
+          <p class="hero-desc">
+            PRAFNIK PHARMACEUTICALS is a Mumbai-based specialty pharmaceutical company dedicated to delivering quality-driven healthcare solutions that address evolving medical needs. With a focus on therapeutic excellence, product quality, and patient well-being, we strive to make a meaningful difference across India and beyond.
+          </p>
+          <div class="hero-actions">
+            <a href="products/index.html" class="btn btn-white">
+              Explore Our Products
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="contact-us/index.html" class="btn btn-hero-ghost">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="hero-visual-card">
+          <picture>
+            <source srcset="assets/images/visuals/hero-3d-pharma.webp" type="image/webp">
+            <img
+              src="assets/images/visuals/hero-3d-pharma.jpg"
+              alt="3D pharmaceutical capsules, glass molecular structures, and glowing turquoise DNA strand"
+              width="1200"
+              height="896"
+              decoding="async"
+            >
+          </picture>
+          <div class="hero-glass-hud" style="position: relative; bottom: auto; left: auto; transform: none; width: 100%; border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0;">
+            <div class="hud-stat"><span class="hud-value">7</span><span class="hud-label">Formulations</span></div>
+            <div class="hud-stat"><span class="hud-value">5</span><span class="hud-label">Therapy Areas</span></div>
+            <div class="hud-stat"><span class="hud-value">10x10</span><span class="hud-label">Standard Packs</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Healthcare and Innovation Split Section -->
+    <section class="content-section is-ice reveal">
+      <div class="container two-col-grid" style="align-items: center;">
+        <div class="visual-frame">
+          <picture>
+            <source srcset="assets/images/visuals/healthcare-innovation.webp" type="image/webp">
+            <img
+              src="assets/images/visuals/healthcare-innovation.jpg"
+              alt="Healthcare professionals collaborating in a modern clinical environment with molecular and DNA graphics"
+              loading="lazy"
+              decoding="async"
+              width="1280"
+              height="714"
+            >
+          </picture>
+          <div class="visual-glass-caption">
+            Supporting healthcare professionals and patient-centric care across specialty therapeutic segments.
+          </div>
+        </div>
+
+        <div class="prose-stack">
+          <span class="section-eyebrow">Our Purpose</span>
+          <h2 class="section-title">Healthcare Solutions With a Purpose</h2>
+          <p>
+            At PRAFNIK PHARMACEUTICALS, we believe that better healthcare begins with a commitment to quality, innovation, and patient-centric care.
+          </p>
+          <p>
+            We are building a growing presence in the Indian pharmaceutical industry through a therapy-focused approach, an expanding product portfolio, and strong professional relationships. With growing expertise in Gastroenterology and General Medicine, alongside our focus on Gynaecology, Critical Care, and Orthopaedic Care, we are committed to supporting better treatment experiences and improved patient outcomes.
+          </p>
+          <div class="therapy-tags">
+            <a href="products/index.html?category=gastroenterology#product-catalog" class="therapy-tag">Gastroenterology</a>
+            <a href="products/index.html?category=pain-orthopaedic#product-catalog" class="therapy-tag">Orthopaedic Care</a>
+            <a href="products/index.html?category=hematinic-maternal#product-catalog" class="therapy-tag">Gynaecology &amp; Maternal Care</a>
+            <a href="products/index.html?category=bone-nutrition#product-catalog" class="therapy-tag">Bone &amp; Nutrition</a>
+            <a href="products/index.html?category=respiratory-allergy#product-catalog" class="therapy-tag">General Medicine</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Featured 3D Formulations Preview -->
+    <section class="catalog-section reveal" aria-labelledby="featured-products-title">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Featured Portfolio</span>
+            <h2 id="featured-products-title" class="section-title">Specialty Formulations</h2>
+            <p class="section-subtitle">
+              Inspect highlights from our authentic pharmaceutical portfolio or explore all formulations in our interactive Product Explorer.
+            </p>
+          </div>
+          <a href="products/index.html" class="btn btn-outline">View All 7 Products</a>
+        </div>
+        <div id="home-featured-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <div class="section-divider" aria-hidden="true"></div>
+
+    <!-- Quality at Every Step -->
+    <section class="quality-section molecular-bg-section reveal" aria-labelledby="home-quality-title">
+      <canvas id="quality-molecular-canvas" class="molecular-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="quality-split-header">
+          <div>
+            <span class="section-eyebrow">Our Commitment</span>
+            <h2 id="home-quality-title" class="section-title">Quality at Every Step</h2>
+            <p class="section-subtitle">
+              At Prafnik Pharmaceuticals, better healthcare begins with a consistent commitment to quality, therapeutic relevance, and patient-centric care.
+            </p>
+          </div>
+          <div class="visual-frame">
+            <picture>
+              <source srcset="assets/images/visuals/quality-assurance-lab.webp" type="image/webp">
+              <img
+                src="assets/images/visuals/quality-assurance-lab.jpg"
+                alt="Illustrative pharmaceutical quality testing and analytical inspection equipment"
+                loading="lazy"
+                decoding="async"
+                width="1100"
+                height="821"
+              >
+            </picture>
+            <div class="visual-glass-caption">
+              Illustrative pharmaceutical quality-control &amp; formulation standards visual.
+            </div>
+          </div>
+        </div>
+
+        <div class="quality-grid">
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Quality Assurance</h3>
+            <p>Delivering quality-driven formulations with established active ingredients and favorable safety profiles.</p>
+          </article>
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+            </div>
+            <h3>Research &amp; Innovation</h3>
+            <p>Therapy-centric business model focused on identifying promising pharmaceutical products for evolving clinical needs.</p>
+          </article>
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6v4l3 7v5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-5l3-7V3z"/><path d="M9 14h6"/></svg>
+            </div>
+            <h3>Pharmaceutical Standards</h3>
+            <p>Gastro-resistant tablets, enteric-coated sustained-release capsules, and targeted nutritional and analgesic therapies.</p>
+          </article>
+          <article class="quality-card">
+            <div class="quality-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>Healthcare Commitment</h3>
+            <p>Supporting better treatment experiences and improved patient outcomes across India and beyond.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Animated CTA Section -->
+    <section class="cta-section reveal" aria-labelledby="home-cta-title">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-glow-orb cta-orb-1" aria-hidden="true"></div>
+          <div class="cta-glow-orb cta-orb-2" aria-hidden="true"></div>
+          <div class="cta-glass-shape" aria-hidden="true"></div>
+          <div class="cta-banner-content">
+            <h2 id="home-cta-title">Let&rsquo;s Build a Healthier Tomorrow.</h2>
+            <p>Connect with Prafnik Pharmaceuticals to explore our products and discuss business opportunities.</p>
+          </div>
+          <div class="cta-banner-action">
+            <a href="contact-us/index.html" class="btn btn-white">
+              Contact Us
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-mount"></div>
+
+  <script src="src/data/products.js" defer></script>
+  <script src="src/components/Pharma3D.js" defer></script>
+  <script src="src/components/Header.js" defer></script>
+  <script src="src/components/Footer.js" defer></script>
+  <script src="src/components/ProductCard.js" defer></script>
+  <script src="src/components/ProductModal.js" defer></script>
+  <script src="src/pages/main.js" defer></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.PrafnikApp.initSharedPage({ basePath: '', activePage: 'home' });
+
+      var featuredGrid = document.getElementById('home-featured-grid');
+      if (featuredGrid && window.PrafnikCatalog && window.PrafnikProductCard) {
+        var featuredIds = ['pantomera-40', 'pantomera-d', 'acefnik-sp', 'prafovit-cb'];
+        var items = window.PrafnikCatalog.PRODUCTS.filter(function (p) {
+          return featuredIds.indexOf(p.id) !== -1;
+        });
+        items.forEach(function (product, idx) {
+          featuredGrid.appendChild(window.PrafnikProductCard.create(product, idx, ''));
+        });
+
+        featuredGrid.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-view-product]');
+          if (!btn) return;
+          var pid = btn.getAttribute('data-view-product');
+          var prod = window.PrafnikCatalog.PRODUCTS.find(function (p) { return p.id === pid; });
+          if (prod && window.PrafnikProductModal) {
+            window.PrafnikProductModal.open(prod, '');
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
