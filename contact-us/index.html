@@ -46,24 +46,34 @@
           <form id="contact-inquiry-form" class="contact-form">
             <div class="form-row-2">
               <div class="form-group">
-                <label for="first-name">First Name *</label>
-                <input type="text" id="first-name" name="firstName" class="form-control" required>
+                <label for="full-name">Full Name *</label>
+                <input type="text" id="full-name" name="fullName" class="form-control" required maxlength="120" autocomplete="name">
               </div>
               <div class="form-group">
-                <label for="last-name">Last Name</label>
-                <input type="text" id="last-name" name="lastName" class="form-control">
+                <label for="contact-phone">Phone Number</label>
+                <input type="tel" id="contact-phone" name="phone" class="form-control" maxlength="40" autocomplete="tel" placeholder="+91 ...">
               </div>
             </div>
-            <div class="form-group">
-              <label for="contact-email">Email *</label>
-              <input type="email" id="contact-email" name="email" class="form-control" required>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="contact-email">Email Address *</label>
+                <input type="email" id="contact-email" name="email" class="form-control" required maxlength="160" autocomplete="email">
+              </div>
+              <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" name="subject" class="form-control" maxlength="160" placeholder="Product or Business Inquiry">
+              </div>
+            </div>
+            <div style="position: absolute; left: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+              <label for="contact-website">Website</label>
+              <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
             </div>
             <div class="form-group">
               <label for="contact-message">Comment or Message *</label>
-              <textarea id="contact-message" name="message" rows="5" class="form-control" required></textarea>
+              <textarea id="contact-message" name="message" rows="5" class="form-control" required minlength="5" maxlength="4000"></textarea>
             </div>
-            <button type="submit" class="btn btn-primary" style="justify-self: start;">Submit Inquiry</button>
-            <div id="contact-form-feedback" class="form-feedback" hidden role="status"></div>
+            <button type="submit" id="contact-submit-btn" class="btn btn-primary" style="justify-self: start;">Submit Inquiry</button>
+            <div id="contact-form-feedback" class="form-feedback" hidden role="status" aria-live="polite"></div>
           </form>
         </div>
 
@@ -74,7 +84,7 @@
             PRAFNIK PHARMACEUTICALS is a Mumbai-based specialty pharmaceutical company dedicated to delivering quality-driven healthcare solutions across India and beyond.
           </p>
 
-          <div class="contact-icon-row">
+          <div class="contact-icon-row" style="padding-bottom: 0.25rem;">
             <span class="contact-teal-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </span>
@@ -84,17 +94,7 @@
             </div>
           </div>
 
-          <div class="contact-icon-row">
-            <span class="contact-teal-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </span>
-            <div>
-              <strong style="color: var(--color-navy-900); display: block;">Official Website</strong>
-              <a href="https://prafnikpharma.com/" target="_blank" rel="noopener noreferrer" style="color: var(--color-ocean-600); font-weight: 600;">prafnikpharma.com</a>
-            </div>
-          </div>
-
-          <div style="margin-top: 1.25rem;">
+          <div style="margin-top: 1.5rem;">
             <a href="../products/index.html" class="btn btn-outline">Explore Our Products</a>
           </div>
         </div>
@@ -114,20 +114,60 @@
 
       var params = new URLSearchParams(window.location.search);
       var product = params.get('product');
+      var subjectInput = document.getElementById('contact-subject');
       var messageInput = document.getElementById('contact-message');
+      if (product && subjectInput && !subjectInput.value) {
+        subjectInput.value = 'Product Inquiry: ' + product;
+      }
       if (product && messageInput && !messageInput.value) {
         messageInput.value = 'I would like to request more information about ' + product + '.';
       }
 
       var form = document.getElementById('contact-inquiry-form');
+      var submitBtn = document.getElementById('contact-submit-btn');
       var feedback = document.getElementById('contact-form-feedback');
-      if (form && feedback) {
-        form.addEventListener('submit', function (e) {
+      var isSubmitting = false;
+
+      if (form && feedback && submitBtn) {
+        form.addEventListener('submit', async function (e) {
           e.preventDefault();
-          var firstName = document.getElementById('first-name').value.trim();
-          feedback.textContent = 'Thank you' + (firstName ? ', ' + firstName : '') + '. Your inquiry has been recorded for Prafnik Pharmaceuticals.';
-          feedback.hidden = false;
-          form.reset();
+          if (isSubmitting) return;
+
+          var fullName = document.getElementById('full-name').value.trim();
+          var email = document.getElementById('contact-email').value.trim();
+          var phone = document.getElementById('contact-phone').value.trim();
+          var subject = document.getElementById('contact-subject').value.trim() || 'General Inquiry';
+          var message = document.getElementById('contact-message').value.trim();
+          var website = document.getElementById('contact-website').value;
+
+          isSubmitting = true;
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Sending...';
+          feedback.hidden = true;
+          feedback.classList.remove('is-error');
+
+          try {
+            var res = await fetch('/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ fullName: fullName, email: email, phone: phone, subject: subject, message: message, website: website })
+            });
+            var data = await res.json().catch(function () { return {}; });
+            if (!res.ok || !data.ok) {
+              throw new Error(data.error || 'Unable to send your inquiry. Please try again.');
+            }
+            feedback.textContent = 'Thank you, ' + fullName + '. Your inquiry has been sent to Prafnik Pharmaceuticals.';
+            feedback.hidden = false;
+            form.reset();
+          } catch (err) {
+            feedback.textContent = err.message || 'An error occurred while sending your inquiry.';
+            feedback.classList.add('is-error');
+            feedback.hidden = false;
+          } finally {
+            isSubmitting = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit Inquiry';
+          }
         });
       }
     });

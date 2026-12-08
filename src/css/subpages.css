@@ -205,3 +205,9 @@
   font-size: 0.92rem;
   font-weight: 600;
 }
+
+.form-feedback.is-error {
+  background-color: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
